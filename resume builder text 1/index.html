@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Groot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Build Your Resume<br><span>In Minutes</span></h1>
+    <p>Smart • Professional • Automated</p>
+    <button onclick="openPopup()">Create Resume</button>
+  </div>
+</section>
+
+<!-- FEATURE POPUPS -->
+<section class="features">
+  <div class="feature-card">
+    <h3>⚡ Auto Resume</h3>
+    <p>Generate resumes instantly</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>🎨 Custom Styles</h3>
+    <p>Modern & ATS-friendly designs</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>📄 PDF Ready</h3>
+    <p>Download in one click</p>
+  </div>
+</section>
+
+<!-- POPUP MODAL -->
+<div class="popup hidden" id="popup">
+  <div class="popup-box">
+    <h2>Start Building Your Resume</h2>
+    <p>Fill details, choose design, download resume.</p>
+    <button onclick="startBuilder()">Get Started</button>
+    <span class="close" onclick="closePopup()">×</span>
+  </div>
+</div>
+
+<!-- FORM SECTION (hidden initially) -->
+<section id="form-section" class="hidden">
+  <h2>Enter Your Details</h2>
+  <input id="name" placeholder="Full Name">
+  <input id="email" placeholder="Email">
+  <input id="phone" placeholder="Phone">
+  <textarea id="summary" placeholder="Summary"></textarea>
+  <textarea id="skills" placeholder="Skills"></textarea>
+  <button onclick="goToTemplates()">Next</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
