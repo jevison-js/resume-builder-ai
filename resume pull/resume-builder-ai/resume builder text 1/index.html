@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Builder - Create Your Professional Resume</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="navbar-container">
+    <h1 class="logo">📄 ResumeAI</h1>
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="resetResume()">Reset</button>
+      <button class="nav-btn primary-btn" onclick="downloadPDF()">Download PDF</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+  <!-- LEFT PANEL: FORM -->
+  <div class="form-panel">
+    <div class="form-wrapper">
+      <!-- PROGRESS BAR -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-text">Step <span id="currentStep">1</span> of 5</div>
+      </div>
+
+      <!-- STEP 1: PERSONAL INFO -->
+      <div class="form-step active" id="step1">
+        <h2>Personal Information</h2>
+        <input type="text" id="fullName" placeholder="Full Name" class="form-input" oninput="autoSave();updatePreview()">
+        <input type="email" id="email" placeholder="Email Address" class="form-input" oninput="autoSave();updatePreview()">
+        <input type="tel" id="phone" placeholder="Phone Number" class="form-input" oninput="autoSave();updatePreview()">
+        <input type="text" id="location" placeholder="City, Country" class="form-input" oninput="autoSave();updatePreview()">
+        <textarea id="summary" placeholder="Professional Summary (2-3 lines)" class="form-textarea" rows="3" oninput="autoSave();updatePreview()"></textarea>
+        <button class="btn-next" onclick="nextStep()">Next →</button>
+      </div>
+
+      <!-- STEP 2: EXPERIENCE -->
+      <div class="form-step hidden" id="step2">
+        <h2>Work Experience</h2>
+        <div id="experienceContainer"></div>
+        <button class="btn-add" onclick="addExperience()">+ Add Experience</button>
+        <div class="form-buttons">
+          <button class="btn-back" onclick="prevStep()">← Back</button>
+          <button class="btn-next" onclick="nextStep()">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: EDUCATION -->
+      <div class="form-step hidden" id="step3">
+        <h2>Education</h2>
+        <div id="educationContainer"></div>
+        <button class="btn-add" onclick="addEducation()">+ Add Education</button>
+        <div class="form-buttons">
+          <button class="btn-back" onclick="prevStep()">← Back</button>
+          <button class="btn-next" onclick="nextStep()">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: SKILLS -->
+      <div class="form-step hidden" id="step4">
+        <h2>Skills</h2>
+        <textarea id="skills" placeholder="Enter skills separated by commas (e.g., JavaScript, Python, HTML/CSS)" class="form-textarea" rows="4" oninput="autoSave();updatePreview()"></textarea>
+        <div id="skillTags" class="skill-tags"></div>
+        <div class="form-buttons">
+          <button class="btn-back" onclick="prevStep()">← Back</button>
+          <button class="btn-next" onclick="nextStep()">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: TEMPLATE & DOWNLOAD -->
+      <div class="form-step hidden" id="step5">
+        <h2>Choose Template</h2>
+        <div class="template-selector">
+          <div class="template-card" onclick="selectTemplate('modern')">
+            <div class="template-preview modern-preview"></div>
+            <p>Modern</p>
+          </div>
+          <div class="template-card" onclick="selectTemplate('classic')">
+            <div class="template-preview classic-preview"></div>
+            <p>Classic</p>
+          </div>
+          <div class="template-card" onclick="selectTemplate('creative')">
+            <div class="template-preview creative-preview"></div>
+            <p>Creative</p>
+          </div>
+          <div class="template-card" onclick="selectTemplate('minimal')">
+            <div class="template-preview minimal-preview"></div>
+            <p>Minimal</p>
+          </div>
+        </div>
+        <div style="margin-top: 30px;">
+          <label for="accentColor">Accent Color:</label>
+          <input type="color" id="accentColor" value="#3b82f6" onchange="autoSave();updatePreview()">
+        </div>
+        <div class="form-buttons">
+          <button class="btn-back" onclick="prevStep()">← Back</button>
+          <button class="btn-submit" onclick="downloadPDF()">🎉 Download Resume</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: LIVE PREVIEW -->
+  <div class="preview-panel">
+    <div id="resumePreview" class="resume-preview"></div>
+  </div>
+</div>
+
+<!-- TEMPLATES HIDDEN (for styling reference) -->
+<div id="templateContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
